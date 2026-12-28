@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Clips</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b14;color:white;font-family:Arial,sans-serif}
+header{height:65px;background:#111827;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:5;border-bottom:1px solid #263247}
+.logo{font-size:23px;font-weight:900;color:#67c8ff}
+.logo span{color:#fff}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:bold;background:#238be8;color:white}
+button:hover{filter:brightness(1.15)}
+.premium{background:linear-gradient(100deg,#ffbf45,#ff7c39);color:#19120a}
+.layout{display:grid;grid-template-columns:210px minmax(0,650px) 230px;gap:18px;max-width:1200px;margin:auto;padding:18px}
+aside,.panel{background:#111827;border:1px solid #263247;border-radius:16px;padding:15px;height:max-content}
+nav button{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;color:#cbd5e1;font-size:15px}
+nav button.active,nav button:hover{background:#203552;color:#69c8ff}
+h2{font-size:21px}
+.feed-title{display:flex;align-items:center;justify-content:space-between}
+.card{background:#111827;border:1px solid #263247;border-radius:17px;overflow:hidden;margin:15px 0}
+.video{height:350px;background:linear-gradient(140deg,#183b62,#512a76,#111827);display:flex;align-items:center;justify-content:center;font-size:65px;position:relative}
+.video small{position:absolute;bottom:12px;left:15px;font-size:13px;background:#0008;padding:7px;border-radius:8px}
+.post-info{padding:15px}
+.creator{font-weight:bold;color:#78caff}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.actions button{background:#26364d}
+.actions button.liked{background:#8e3154}
+.muted{color:#9ba9bc;font-size:13px}
+.page{display:none}
+.page.active{display:block}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#0b1424;color:white;border:1px solid #35445c;border-radius:9px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tool{background:#17263b;padding:18px;border-radius:13px;text-align:center}
+.tool b{display:block;margin-top:8px}
+#preview{width:100%;max-height:360px;background:#000;border-radius:13px;margin-top:12px}
+video{width:100%;max-height:360px;background:#000;border-radius:13px}
+.price{font-size:45px;font-weight:900;color:#ffc75b}
+.gold{color:#ffc75b}
+footer{text-align:center;color:#72839a;padding:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside,.right{display:none}}
+@media(max-width:500px){header{padding:0 10px}.logo{font-size:19px}.video{height:300px}.layout{padding:10px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NOVA <span>CLIPS</span> 🎬</div>
+<button class="premium" onclick="showPage('premium')">💎 Go Premium</button>
+</header>
+
+<div class="layout">
+<aside>
+<h3>Explore</h3>
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠 Home Feed</button>
+<button onclick="showPage('discover',this)">🔥 Discover</button>
+<button onclick="showPage('record',this)">🎥 Record</button>
+<button onclick="showPage('editor',this)">✂️ Video Editor</button>
+<button onclick="showPage('library',this)">📁 My Clips</button>
+<button onclick="showPage('profile',this)">👤 Profile</button>
+<button onclick="showPage('premium',this)">💎 Premium</button>
+</nav>
+<hr style="border-color:#263247">
+<p class="muted">Your creativity. Your moments. Your clips.</p>
+</aside>
+
+<main>
+<section id="home" class="page active">
+<div class="feed-title"><h2>For You ✨</h2><span class="muted">Trending clips</span></div>
+
+<div class="card">
+<div class="video">😂<small>FUNNY MOMENTS</small></div>
+<div class="post-info">
+<div class="creator">@NovaCreator</div>
+<p>Welcome to Nova Clips! Share your funniest moments and best videos.</p>
+<div class="actions">
+<button onclick="like(this)">♡ Like</button>
+<button onclick="comment()">💬 Comment</button>
+<button onclick="sharePage()">↗ Share</button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="video">🎮<small>GAMING HIGHLIGHTS</small></div>
+<div class="post-info">
+<div class="creator">@GameZone</div>
+<p>Your best gaming moments belong here!</p>
+<div class="actions">
+<button onclick="like(this)">♡ Like</button>
+<button onclick="comment()">💬 Comment</button>
+<button onclick="sharePage()">↗ Share</button>
+</div>
+</div>
+</div>
+<p class="muted">Demo feed: connect a secure backend to publish real community videos.</p>
+</section>
+
+<section id="discover" class="page">
+<h2>🔥 Discover</h2>
+<input id="discoverSearch" placeholder="Search creators and clips">
+<div class="tools">
+<div class="tool">😂<b>Funny Moments</b></div>
+<div class="tool">🎮<b>Gaming</b></div>
+<div class="tool">🏆<b>Trending</b></div>
+<div class="tool">🎵<b>Music</b></div>
+<div class="tool">⚽<b>Sports</b></div>
+<div class="tool">🎬<b>Creators</b></div>
+</div>
+</section>
+
+<section id="record" class="page">
+<h2>🎥 Record a Clip</h2>
+<p class="muted">Record with your camera or share your screen. Your browser will ask permission.</p>
+<div class="actions">
+<button onclick="startCamera()">📷 Camera</button>
+<button onclick="startScreen()">🖥️ Record Screen</button>
+</div>
+<video id="live" autoplay muted playsinline></video>
+<div class="actions">
+<button onclick="startRecording()">🔴 Start Recording</button>
+<button onclick="stopRecording()">⏹ Stop & Save</button>
+</div>
+<p id="recordStatus" class="muted">No recording yet.</p>
+</section>
+
+<section id="editor" class="page">
+<h2>✂️ Video Editor</h2>
+<p class="muted">Choose a video from your device to preview and trim.</p>
+<input type="file" id="videoFile" accept="video/*" onchange="loadVideo(event)">
+<video id="editPreview" controls></video>
+<div class="panel">
+<label>Start time (seconds)</label>
+<input id="trimStart" type="number" min="0" value="0">
+<label>End time (seconds)</label>
+<input id="trimEnd" type="number" min="0" value="10">
+<button onclick="trimVideo()">✂️ Export Trimmed Clip</button>
+<p class="muted" id="editStatus">Choose a video first. Trimming is processed in your browser.</p>
+</div>
+</section>
+
+<section id="library" class="page">
+<h2>📁 My Clips</h2>
+<p class="muted">Videos recorded or trimmed during this session.</p>
+<div id="clipList">Your saved clips will appear here.</div>
+</section>
+
+<section id="profile" class="page">
+<h2>👤 Creator Profile</h2>
+<div class="panel">
+<div style="font-size:55px">👤</div>
+<h2 id="profileName">Nova Creator</h2>
+<input id="nameInput" placeholder="Your creator name">
+<button onclick="saveName()">Save Profile Name</button>
+<p class="muted">Your profile is stored on this device in this demo.</p>
+</div>
+</section>
+
+<section id="premium" class="page">
+<div class="panel" style="text-align:center">
+<div style="font-size:55px">💎</div>
+<h2 class="gold">NOVA CLIPS PREMIUM</h2>
+<div class="price">$10</div>
+<h3>One payment. Lifetime access.</h3>
+<p>Unlock extra creator tools:</p>
+<p>✨ Premium effects and filters</p>
+<p>🎬 Advanced editing tools</p>
+<p>🤖 AI editing features when available</p>
+<p>🎨 Exclusive customization</p>
+<button class="premium" onclick="alert('Premium checkout is not connected yet. No payment has been taken.')">Unlock Premium – $10</button>
+<p class="muted">Demo checkout only. Real payments require a secure payment provider and server.</p>
+</div>
+</section>
+</main>
+
+<aside class="right">
+<h3>⭐ Creator Hub</h3>
+<div class="panel">
+<p>🎬 Create something amazing.</p>
+<p class="muted">Record, edit and share your best moments.</p>
+<button style="width:100%" onclick="showPage('record')">Create a Clip</button>
+</div>
+<div class="panel" style="margin-top:15px">
+<h3>💎 Premium</h3>
+<p class="muted">Unlock more creative tools for one payment of $10.</p>
+<button class="premium" style="width:100%" onclick="showPage('premium')">Learn More</button>
+</div>
+</aside>
+</div>
+
+<footer>Nova Clips © 2026 | Create. Clip. Share.</footer>
+
+<script>
+let stream=null,recorder=null,chunks=[],clipUrls=[];
+let selectedVideo=null;
+
+function showPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(button)button.classList.add('active');
+}
+
+function like(button){
+button.classList.toggle('liked');
+button.textContent=button.classList.contains('liked')?'♥ Liked':'♡ Like';
+}
+function comment(){alert('Comments will be available when community accounts are connected.');}
+async function sharePage(){
+if(navigator.share){
+try{await navigator.share({title:'Nova Clips',text:'Check out Nova Clips!'});}catch(e){}
+}else{
+alert('Nova Clips: Create. Clip. Share.');
+}
+}
+
+async function startCamera(){
+try{
+stopStream();
+stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+document.getElementById('live').srcObject=stream;
+document.getElementById('recordStatus').textContent='Camera ready.';
+}catch(e){alert('Camera permission was not granted or is unavailable.');}
+}
+
+async function startScreen(){
+try{
+stopStream();
+stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+document.getElementById('live').srcObject=stream;
+document.getElementById('recordStatus').textContent='Screen ready. Select the screen or window to share.';
+}catch(e){alert('Screen sharing was cancelled or unavailable.');}
+}
+
+function startRecording(){
+if(!stream){alert('Start your camera or screen first.');return;}
+if(!window.MediaRecorder){alert('Recording is not supported in this browser.');return;}
+chunks=[];
+try{
+recorder=new MediaRecorder(stream);
+recorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
+recorder.onstop=saveRecording;
+recorder.start();
+document.getElementById('recordStatus').textContent='🔴 Recording...';
+}catch(e){alert('Could not start recording.');}
+}
+
+function stopRecording(){
+if(recorder&&recorder.state==='recording'){
+recorder.stop();
+document.getElementById('recordStatus').textContent='Saving your clip...';
+}else{alert('There is no active recording.');}
+}
+
+function saveRecording(){
+const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});
+addClip(blob,'My recording');
+document.getElementById('recordStatus').textContent='Your recording was saved to My Clips.';
+}
+
+function addClip(blob,name){
+const url=URL.createObjectURL(blob);
+clipUrls.push(url);
+const list=document.getElementById('clipList');
+if(list.textContent.includes('Your saved clips'))list.innerHTML='';
+const item=document.createElement('div');
+item.className='card post-info';
+const video=document.createElement('video');
+video.controls=true;
+video.src=url;
+const title=document.createElement('p');
+title.textContent=name;
+const download=document.createElement('a');
+download.href=url;
+download.download='nova-clip.webm';
+download.textContent='⬇️ Download clip';
+download.style.color='#75caff';
+item.append(title,video,download);
+list.prepend(item);
+}
+
+function stopStream(){
+if(stream){stream.getTracks().forEach(track=>track.stop());stream=null;}
+document.getElementById('live').srcObject=null;
+}
+
+function loadVideo(event){
+selectedVideo=event.target.files[0];
+if(!selectedVideo)return;
+document.getElementById('editPreview').src=URL.createObjectURL(selectedVideo);
+document.getElementById('editStatus').textContent='Video loaded. Enter start and end times.';
+}
+
+async function trimVideo(){
+if(!selectedVideo){alert('Choose a video first.');return;}
+const video=document.getElementById('editPreview');
+const start=Math.max(0,Number(document.getElementById('trimStart').value));
+const end=Number(document.getElementById('trimEnd').value);
+if(!Number.isFinite(end)||end<=start||end>video.duration){
+alert('Enter a valid start and end time within the video.');return;
+}
+if(!window.MediaRecorder||!video.captureStream){
+alert('Trimming is not supported in this browser.');return;
+}
+try{
+document.getElementById('editStatus').textContent='Preparing trimmed clip...';
+video.pause();
+video.currentTime=start;
+await new Promise(resolve=>video.addEventListener('seeked',resolve,{once:true}));
+const stream=video.captureStream();
+const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+const output=new MediaRecorder(stream,{mimeType:mime});
+let parts=[];
+output.ondataavailable=e=>{if(e.data.size)parts.push(e.data);};
+output.onstop=()=>{
+addClip(new Blob(parts,{type:'video/webm'}),'Trimmed video');
+document.getElementById('editStatus').textContent='Trimmed clip added to My Clips. Download it to keep it.';
+stream.getTracks().forEach(t=>t.stop());
+};
+output.start();
+video.play();
+const check=()=>{
+if(video.currentTime>=end){
+video.pause();
+output.stop();
+video.removeEventListener('timeupdate',check);
+}
+};
+video.addEventListener('timeupdate',check);
+}catch(e){
+document.getElementById('editStatus').textContent='Could not trim this video in your browser.';
+}
+}
+
+function saveName(){
+const name=document.getElementById('nameInput').value.trim();
+if(!name)return alert('Enter a creator name.');
+localStorage.setItem('novaCreatorName',name);
+document.getElementById('profileName').textContent=name;
+}
+const oldName=localStorage.getItem('novaCreatorName');
+if(oldName)document.getElementById('profileName').textContent=oldName;
+</script>
+</body>
+</html>
